@@ -1,17 +1,17 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from palavras import VERBETES
+from palavras2 import Pf
 import math
 import time
 
 
 epoch = time.time()
-dt_brasil_hoje = datetime.fromtimestamp(epoch, tz=ZoneInfo("America/Sao_Paulo"))
-data = dt_brasil_hoje.strftime("%d/%m/%Y")
+dt_brasil_hoje = datetime.fromtimestamp(epoch, tz=ZoneInfo("America/Sao_Paulo")) #transforma o epox em data
+data = dt_brasil_hoje.strftime("%d/%m/%Y") # converte a data para o padrão brasileiro
 
-epoch_amanha = time.time() + 86400
-dt_brasil_amanha = datetime.fromtimestamp(epoch_amanha, tz=ZoneInfo("America/Sao_Paulo"))
-data_amanha = dt_brasil_amanha.strftime("%d/%m/%Y")
+epoch_amanha = time.time() + 86400 
+dt_brasil_amanha = datetime.fromtimestamp(epoch_amanha, tz=ZoneInfo("America/Sao_Paulo")) #transforma o epox em data
+data_amanha = dt_brasil_amanha.strftime("%d/%m/%Y") # converte a data para o padrão brasileiro
 
 # Função que pega o índice do dia de hoje
 def dia_hoje():
@@ -26,9 +26,9 @@ def indice_amanha():
 
 #função que retonar a palavra e torna a lista circular
 def palavra_do_dia(dias):
-    posicao_palavra = dias % len(VERBETES) # Caso o dia ultrapasse o limite de palavra das lista, ele retonar ao começo.
+    posicao_palavra = dias % len(Pf) # Caso o dia ultrapasse o limite de palavra das lista, ele retonar ao começo.
 
-    return VERBETES[posicao_palavra]
+    return Pf[posicao_palavra]
 
 
 
