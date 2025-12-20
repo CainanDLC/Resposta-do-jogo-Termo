@@ -4,9 +4,10 @@ from palavras2 import Pf
 import math
 import time
 
-
+epoch_base = 1765670400
+segundos_dia = 86400
 epoch = time.time()
-epoch_amanha = epoch + 86400
+epoch_amanha = epoch + segundos_dia
 
 
 def conversor_data(epoch):
@@ -18,8 +19,8 @@ def conversor_data(epoch):
 
 # Função que pega o índice do dia de hoje
 def dia_hoje():
-    segundos_passados = time.time() - 1765670400 # Segundos passados desde o dia do reinício da lista
-    dias = math.floor(segundos_passados/86400) # Convertendo os segundos passados em dias e arredondando para baixo
+    segundos_passados = epoch - epoch_base # Segundos passados desde o dia do reinício da lista
+    dias = math.floor(segundos_passados/segundos_dia) # Convertendo os segundos passados em dias e arredondando para baixo
     
     return dias
 
