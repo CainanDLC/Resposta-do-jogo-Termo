@@ -6,12 +6,15 @@ import time
 
 
 epoch = time.time()
-dt_brasil_hoje = datetime.fromtimestamp(epoch, tz=ZoneInfo("America/Sao_Paulo")) #transforma o epox em data
-data = dt_brasil_hoje.strftime("%d/%m/%Y") # converte a data para o padrão brasileiro
+epoch_amanha = epoch + 86400
 
-epoch_amanha = time.time() + 86400 
-dt_brasil_amanha = datetime.fromtimestamp(epoch_amanha, tz=ZoneInfo("America/Sao_Paulo")) #transforma o epox em data
-data_amanha = dt_brasil_amanha.strftime("%d/%m/%Y") # converte a data para o padrão brasileiro
+
+def conversor_data(epoch):
+    dt_brasil = datetime.fromtimestamp(epoch, tz=ZoneInfo("America/Sao_Paulo")) #transforma o epox em data
+    data = dt_brasil.strftime("%d/%m/%Y") # converte a data para o padrão brasileiro
+
+    return data
+
 
 # Função que pega o índice do dia de hoje
 def dia_hoje():
@@ -38,8 +41,8 @@ if __name__ == "__main__":
 
     while True:
         print("Escolha a opção desejada")
-        print(f"1 - PALAVRA DO DIA DE HOJE ({data})")
-        print(f"2 - PALAVRA DE AMANHÃ ({data_amanha})")
+        print(f"1 - PALAVRA DO DIA DE HOJE ({conversor_data(epoch)})")
+        print(f"2 - PALAVRA DE AMANHÃ ({conversor_data(epoch_amanha)})")
         print("3 - SAIR")
         escolha = input("Escolha: ")
 
