@@ -4,7 +4,7 @@ from palavras2 import Pf
 import math
 import time
 
-epoch_base = 1765670400
+epoch_base = 1765681200 # Testando novo epoch, o antigo:1765670400 virava o dia 21h 
 segundos_dia = 86400
 epoch = time.time()
 epoch_amanha = epoch + segundos_dia
