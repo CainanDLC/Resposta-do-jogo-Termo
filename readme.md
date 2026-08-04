@@ -14,13 +14,13 @@ O código utiliza a lista de palavras obtida diretamente do site do jogo (via in
 1. Clone o repositório:
 
 ```
-git clone git@github.com:SEU_USUARIO/NOME_DO_REPO.git
+gh repo clone CainanDLC/Resposta-do-jogo-Termo
 ```
 
 2. Acesse a pasta:
 
 ```
-cd NOME_DO_REPO
+cd Resposta-do-jogo-Termo
 ```
 
 3. Crie um ambiente virtual:
